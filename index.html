@@ -993,6 +993,69 @@
 
         // 注意：已删除 daily-notes 相关代码，避免因不存在该元素而导致脚本错误。
     </script>
+    <!-- 快速搜索 + 最常用（可整段删除以撤回） -->
+    <script>
+    (() => {
+      const KEY = 'clickCounts';
+      const counts = JSON.parse(localStorage.getItem(KEY) || '{}');
+      const save = () => localStorage.setItem(KEY, JSON.stringify(counts));
+      const links = [...document.querySelectorAll('.links a[href]')];
+      const cardOf = a => a.closest('.link-item') || a;
+      const sections = [...document.querySelectorAll('.category')];
+      if (!sections.length) return;
+      const count = href => { counts[href] = (counts[href] || 0) + 1; save(); };
+      links.forEach(a => a.addEventListener('click', () => count(a.href)));
+
+      const box = document.createElement('input');
+      box.type = 'search';
+      box.placeholder = '搜索链接（按 / 快速聚焦，回车打开第一个）';
+      box.style.cssText = 'display:block;width:100%;max-width:520px;margin:12px auto 16px;padding:10px 14px;font-size:16px;border:1px solid #ccc;border-radius:10px;outline:none;';
+      const first = sections[0];
+      first.parentElement.insertBefore(box, first);
+
+      const top = Object.entries(counts).sort((x, y) => y[1] - x[1]).slice(0, 8)
+        .map(([href]) => links.find(a => a.href === href)).filter(Boolean);
+      if (top.length) {
+        const cat = document.createElement('div');
+        cat.className = 'category';
+        cat.dataset.top = '1';
+        cat.innerHTML = '<h2>最常用</h2><div class="links"></div>';
+        const grid = cat.querySelector('.links');
+        top.forEach(a => {
+          const c = cardOf(a).cloneNode(true);
+          const ca = c.querySelector('a') || c;
+          ca.addEventListener('click', () => count(a.href));
+          grid.appendChild(c);
+        });
+        first.parentElement.insertBefore(cat, first);
+      }
+
+      const filter = q => {
+        q = q.trim().toLowerCase();
+        links.forEach(a => {
+          const hit = !q || (a.textContent + ' ' + a.href).toLowerCase().includes(q);
+          cardOf(a).style.display = hit ? '' : 'none';
+        });
+        document.querySelectorAll('[data-top]').forEach(t => t.style.display = q ? 'none' : '');
+        sections.forEach(s => {
+          const any = [...s.querySelectorAll('a[href]')].some(a => cardOf(a).style.display !== 'none');
+          s.style.display = any || !q ? '' : 'none';
+        });
+      };
+      box.addEventListener('input', () => filter(box.value));
+      box.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const hit = links.find(a => cardOf(a).style.display !== 'none');
+          if (hit) { count(hit.href); window.open(hit.href, '_blank'); }
+        }
+        if (e.key === 'Escape') { box.value = ''; filter(''); box.blur(); }
+      });
+      document.addEventListener('keydown', e => {
+        const t = document.activeElement.tagName;
+        if (e.key === '/' && t !== 'INPUT' && t !== 'TEXTAREA') { e.preventDefault(); box.focus(); }
+      });
+    })();
+    </script>
 </body>
 </html>
 
