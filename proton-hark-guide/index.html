@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注册 Proton 邮箱并登录 Hark Pro · 图文教程</title>
+<meta name="description" content="一步步注册免费的 Proton 邮箱，再用它登录 Hark Pro。">
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--ink:#1d1b2e;--muted:#6b6880;--line:#e6e3f0;--proton:#6d4aff;--hark:#2b2f4a;--warn:#d93b3b;--warn-bg:#fff1f1;--tip-bg:#f1edff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+a{color:var(--proton)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,#6d4aff 0%,#2b2f4a 100%);color:#fff;padding:56px 0 44px}
+.hero h1{margin:0 0 10px;font-size:32px;line-height:1.3}
+.hero p{margin:0;opacity:.9}
+.hero .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 14px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.p{background:#fff;color:var(--proton)}
+.btn.h{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.box{border-radius:14px;padding:16px 18px;margin:20px 0}
+.warn{background:var(--warn-bg);border-left:5px solid var(--warn)}
+.tip{background:var(--tip-bg);border-left:5px solid var(--proton)}
+.box b{display:block;margin-bottom:4px}
+.box ul{margin:6px 0 0;padding-left:20px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:28px 0}
+nav.toc h2{margin:0 0 8px;font-size:18px}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+nav.toc li{break-inside:avoid}
+.part{margin:44px 0 10px;display:flex;align-items:center;gap:12px}
+.part .tag{color:#fff;border-radius:10px;padding:3px 12px;font-weight:700;font-size:14px}
+.part.p .tag{background:var(--proton)}
+.part.h .tag{background:var(--hark)}
+.part h2{margin:0;font-size:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;scroll-margin-top:16px}
+.step .hd{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.p .num,.step.p .num{background:var(--proton)}
+.step.h .num{background:var(--hark)}
+.step h3{margin:0;font-size:19px}
+.step p{margin:6px 0}
+.do{font-weight:600}
+.ok{color:#1f8a4c}
+.ok::before{content:"✓ 做对了会看到：";font-weight:600}
+.step img{display:block;max-width:100%;height:auto;margin:14px auto 4px;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(30,20,80,.08);cursor:zoom-in}
+.step .imgs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.step .imgs img{max-width:calc(50% - 7px);margin:14px 0 4px}
+.key{color:var(--warn);font-weight:700}
+kbd{background:#efedf6;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-family:inherit;font-size:.92em}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin:30px 0}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0 50px}
+#lb{position:fixed;inset:0;background:rgba(10,8,25,.86);display:none;align-items:center;justify-content:center;padding:20px;z-index:9;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:640px){.hero h1{font-size:25px}nav.toc ol{columns:1}.step{padding:16px}.step .imgs img{max-width:100%}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>注册 Proton 邮箱，再用它登录 Hark Pro</h1>
+    <p>一步一图，跟着做就行。先拿到一个属于自己的 Proton 邮箱，再用这个邮箱注册并登录 Hark Pro。</p>
+    <div class="meta">
+      <span class="pill">共 15 步</span><span class="pill">约 10 分钟</span><span class="pill">全程免费</span><span class="pill">需要用电脑</span>
+    </div>
+    <div class="btns">
+      <a class="btn p" href="https://proton.me/" target="_blank" rel="noopener">打开 Proton.me 官网</a>
+      <a class="btn h" href="https://hark.com/" target="_blank" rel="noopener">打开 Hark Pro 官网</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="box warn">
+    <b>开始前请准备好</b>
+    <ul>
+      <li><span class="key">一台电脑</span>，用 Chrome 浏览器。人机验证那一步一定要在电脑上做。</li>
+      <li>一个<span class="key">密码箱</span>（密码管理器，或者你自己保存密码的地方）。整个流程有三样东西必须存进去：Proton 密码、Proton 恢复短语、Hark 密码。</li>
+      <li>能正常打开 proton.me 和 hark.com 的网络。</li>
+    </ul>
+  </div>
+
+  <nav class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#s1">打开 Proton 官网</a></li>
+      <li><a href="#s2">起一个邮箱用户名</a></li>
+      <li><a href="#s3">设置高强度密码</a></li>
+      <li><a href="#s4">人机验证（用电脑）</a></li>
+      <li><a href="#s5">保存恢复短语</a></li>
+      <li><a href="#s6">设置昵称</a></li>
+      <li><a href="#s7">邮箱注册完成</a></li>
+      <li><a href="#s8">新建一个 Chrome 个人资料</a></li>
+      <li><a href="#s9">保持未登录状态</a></li>
+      <li><a href="#s10">打开 Hark Pro</a></li>
+      <li><a href="#s11">填入 Proton 邮箱</a></li>
+      <li><a href="#s12">填写生日</a></li>
+      <li><a href="#s13">去邮箱点确认链接</a></li>
+      <li><a href="#s14">设置 Hark 密码</a></li>
+      <li><a href="#s15">登录成功</a></li>
+    </ol>
+  </nav>
+
+  <div class="part p"><span class="tag">第一部分</span><h2>注册 Proton 邮箱</h2></div>
+
+  <section class="step p" id="s1">
+    <div class="hd"><span class="num">1</span><h3>打开 Proton 官网，点「Create a free account」</h3></div>
+    <p class="do">打开 <a href="https://proton.me/" target="_blank" rel="noopener">proton.me</a>，点右上角或页面中间紫色的「Create a free account」，两个按钮都可以。</p>
+    <img src="img/step01-proton-home.webp" alt="Proton 官网首页，Create a free account 按钮" loading="lazy">
+  </section>
+
+  <section class="step p" id="s2">
+    <div class="hd"><span class="num">2</span><h3>起一个邮箱用户名</h3></div>
+    <p class="do">在「用户名」里填你想要的邮箱名，后面会自动接上 @proton.me。</p>
+    <p class="ok">输入框右边出现绿色的勾，说明这个名字可以用。然后点「立即创建免费账户」。</p>
+    <p>如果提示名字已被占用，加几个数字或换个组合再试。</p>
+    <img src="img/step02-username.webp" alt="填写 Proton 用户名" loading="lazy">
+  </section>
+
+  <section class="step p" id="s3">
+    <div class="hd"><span class="num">3</span><h3>设置一个高强度密码</h3></div>
+    <p class="do">输入密码，再输入一次确认，点「入门」。</p>
+    <p class="ok">密码下方的强度条显示「强」。</p>
+    <div class="box tip"><b>怎么设一个强密码</b>至少 12 位，混合大小写字母、数字和符号；不要用生日、手机号，也不要和其他网站用同一个密码。</div>
+    <div class="box warn"><b>一定要保存</b>把这个密码存进你的密码箱。忘了它，邮箱很难找回。</div>
+    <img src="img/step03-password.webp" alt="设置 Proton 密码" loading="lazy">
+  </section>
+
+  <section class="step p" id="s4">
+    <div class="hd"><span class="num">4</span><h3>人机验证：一定要用电脑做</h3></div>
+    <p class="do">在「Human Verification」弹窗里，把左上角的拼图块拖到图中对应的缺口，点「下一步」。拼错了点「重置拼图」重新来。</p>
+    <div class="box warn"><b>请在电脑上完成这一步</b>手机上拖拼图容易失败。</div>
+    <p class="ok">验证通过后，页面会自动进入下一步。</p>
+    <img src="img/step04-captcha.webp" alt="Proton 人机验证拼图" loading="lazy">
+  </section>
+
+  <section class="step p" id="s5">
+    <div class="hd"><span class="num">5</span><h3>保存恢复短语（非常重要）</h3></div>
+    <p class="do">点紫色的下载按钮，下载 <kbd>proton-recovery-phrase.pdf</kbd>；也可以点「复制恢复短语」存成文字。然后勾选「我明白……」，点「继续」。</p>
+    <div class="box warn"><b>这个文件一定要存进密码箱</b>恢复短语是找回 Proton 账号的钥匙。丢了它又忘了密码，账号可能永远找不回来。不要发给任何人。</div>
+    <img src="img/step05-recovery-phrase.webp" alt="保存 Proton 恢复短语" loading="lazy">
+  </section>
+
+  <section class="step p" id="s6">
+    <div class="hd"><span class="num">6</span><h3>设置昵称</h3></div>
+    <p class="do">在「称呼」里填一个显示名称，点「继续」。</p>
+    <p>别人收到你的邮件、你邀请别人或共享文件时，看到的就是这个名字，以后也能改。</p>
+    <img src="img/step06-nickname.webp" alt="设置 Proton 昵称" loading="lazy">
+  </section>
+
+  <section class="step p" id="s7">
+    <div class="hd"><span class="num">7</span><h3>邮箱注册完成</h3></div>
+    <p class="ok">看到「欢迎」页，右上角显示你的邮箱地址。</p>
+    <p class="do">点「Mail」就能进入收件箱。<b>这个页面先不要关</b>，后面要回来收 Hark 的邮件。</p>
+    <img src="img/step07-welcome.webp" alt="Proton 欢迎页" loading="lazy">
+  </section>
+
+  <div class="part h"><span class="tag">第二部分</span><h2>用 Proton 邮箱登录 Hark Pro</h2></div>
+
+  <section class="step h" id="s8">
+    <div class="hd"><span class="num">8</span><h3>新建一个 Chrome 个人资料</h3></div>
+    <p class="do">点 Chrome 右上角的头像，在弹出菜单最下方点「添加 Chrome 个人资料」。</p>
+    <p>用一个全新的资料页登录 Hark，不会和你平时登录的账号混在一起。</p>
+    <div class="imgs">
+      <img src="img/step08a-chrome-avatar.webp" alt="点击 Chrome 右上角头像" loading="lazy">
+      <img src="img/step08b-add-profile.webp" alt="添加 Chrome 个人资料" loading="lazy">
+    </div>
+  </section>
+
+  <section class="step h" id="s9">
+    <div class="hd"><span class="num">9</span><h3>选择「保持未登录状态」</h3></div>
+    <p class="do">在「设置您的新 Chrome 个人资料」页面，点「保持未登录状态」，不需要登录 Google 账号。</p>
+    <p class="ok">会打开一个全新的 Chrome 窗口。</p>
+    <img src="img/step09-stay-signed-out.webp" alt="保持未登录状态" loading="lazy">
+  </section>
+
+  <section class="step h" id="s10">
+    <div class="hd"><span class="num">10</span><h3>在新窗口里打开 Hark Pro</h3></div>
+    <p class="do">在新窗口打开 <a href="https://hark.com/" target="_blank" rel="noopener">hark.com</a>。不要点 Google 或 Apple，直接点下方的「Email or phone number」输入框。</p>
+    <img src="img/step10-hark-login.webp" alt="Hark Pro 登录页" loading="lazy">
+  </section>
+
+  <section class="step h" id="s11">
+    <div class="hd"><span class="num">11</span><h3>填入刚注册的 Proton 邮箱</h3></div>
+    <p class="do">输入你在第 2 步拿到的 @proton.me 邮箱，点输入框右边的箭头 →。</p>
+    <img src="img/step11-hark-email.webp" alt="在 Hark 填写 Proton 邮箱" loading="lazy">
+  </section>
+
+  <section class="step h" id="s12">
+    <div class="hd"><span class="num">12</span><h3>填写生日</h3></div>
+    <p class="do">按月、日、年选好你的生日，点「Continue」。</p>
+    <div class="box tip"><b>年龄要求</b>Hark 只对年满 18 岁的用户开放，这一步用来确认年龄，请如实填写。</div>
+    <img src="img/step12-birthday.webp" alt="Hark 填写生日" loading="lazy">
+  </section>
+
+  <section class="step h" id="s13">
+    <div class="hd"><span class="num">13</span><h3>回 Proton 邮箱，打开 Hark 发来的确认链接</h3></div>
+    <p class="ok">Hark 页面显示「We have sent a confirmation link to 你的邮箱」，下方 Cloudflare 验证显示「成功」。</p>
+    <p class="do">切回第 7 步那个 Proton 邮箱窗口，找到 Hark 发来的邮件。如果是验证码，就把验证码填回 Hark；如果是登录链接，点开或复制链接，<b>粘贴到第 9 步新建的那个 Chrome 窗口</b>的地址栏打开。</p>
+    <p>没收到？先看垃圾邮件文件夹，或者在 Hark 页面点「resend the email」重发。</p>
+    <img src="img/step13-confirm-link-sent.webp" alt="Hark 已发送确认链接" loading="lazy">
+  </section>
+
+  <section class="step h" id="s14">
+    <div class="hd"><span class="num">14</span><h3>设置 Hark 密码</h3></div>
+    <p class="ok">页面显示「你的电子邮箱地址已确认。请设置一个密码」。</p>
+    <p class="do">输入一个至少 8 个字符的密码，点右边的箭头。</p>
+    <div class="box warn"><b>同样存进密码箱</b>以后用这个邮箱登录 Hark，就用这个密码。建议不要和 Proton 密码一样。</div>
+    <img src="img/step14-set-hark-password.webp" alt="设置 Hark 密码" loading="lazy">
+  </section>
+
+  <section class="step h" id="s15">
+    <div class="hd"><span class="num">15</span><h3>登录成功</h3></div>
+    <p class="ok">看到「hark，把我想象成你自己的个人操作系统」，就说明你已经登录 Hark Pro 了。</p>
+    <img src="img/step15-hark-welcome.webp" alt="Hark 欢迎页" loading="lazy">
+  </section>
+
+  <div class="done">
+    <h2 style="margin-top:0">完成！最后检查一下密码箱</h2>
+    <p>☐ Proton 邮箱地址 &nbsp; ☐ Proton 密码 &nbsp; ☐ Proton 恢复短语 PDF &nbsp; ☐ Hark 密码</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn p" style="background:var(--proton);color:#fff" href="https://proton.me/" target="_blank" rel="noopener">Proton.me</a>
+      <a class="btn p" style="background:var(--hark);color:#fff" href="https://hark.com/" target="_blank" rel="noopener">Hark Pro</a>
+    </div>
+  </div>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <details><summary>用户名提示已被占用怎么办？</summary><p>换一个组合，或者在后面加几个数字，直到出现绿色的勾。</p></details>
+    <details><summary>人机验证一直不通过？</summary><p>换到电脑上做，点「重置拼图」重来；也可以切到弹窗里的「邮箱验证」标签，用别的邮箱收验证码。</p></details>
+    <details><summary>收不到 Hark 的邮件？</summary><p>确认邮箱地址没有填错，看看 Proton 的垃圾邮件文件夹，等一两分钟后在 Hark 页面点「resend the email」。</p></details>
+    <details><summary>proton.me 或 hark.com 打不开？</summary><p>先检查网络，换一个网络环境再试。</p></details>
+    <details><summary>为什么要新建一个 Chrome 个人资料？</summary><p>新资料页里没有登录别的账号，这样登录 Hark 时不会和你平时的账号混在一起，也更容易分清是哪个邮箱。</p></details>
+  </section>
+</main>
+
+<footer>教程截图来自实际注册流程，个人信息已打码。界面以官网当前版本为准。</footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.step img').forEach(i=>i.addEventListener('click',()=>{li.src=i.src;lb.style.display='flex'}));
+lb.addEventListener('click',()=>lb.style.display='none');
+</script>
+</body>
+</html>
