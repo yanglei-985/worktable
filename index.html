@@ -180,116 +180,23 @@
             text-align: left;
         }
         
-        .task-input {
-            display: flex;
-            margin-bottom: 20px;
-            width: 100%;
-        }
-        
-        .task-input input {
-            flex: 1;
-            padding: 12px 15px;
-            border: 2px solid #4a89dc;
-            border-radius: 8px 0 0 8px;
-            font-family: "华文行楷", "楷体", "STKaiti", "华文楷体", serif;
-            font-size: 18px;
-            text-align: left;
-        }
-        
-        .task-input button {
-            width: auto;
-            padding: 12px 25px;
-            background: linear-gradient(120deg, #4a89dc, #5a99ec);
-            color: white;
-            border: none;
-            border-radius: 0 8px 8px 0;
-            cursor: pointer;
-            font-family: "华文行楷", "楷体", "STKaiti", "华文楷体", serif;
-            font-size: 18px;
-        }
-        
-        #tasks-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            width: 100%;
-        }
-        
-        #tasks-list li {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            margin-bottom: 10px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            border-left: 4px solid #4a89dc;
-            width: 100%;
-        }
-        
-        #tasks-list li input[type="checkbox"] {
-            width: auto;
-            flex: 0 0 auto;
-            margin-right: 10px;
-            transform: scale(1.2);
-        }
-        
-        #tasks-list li span {
-            flex: 1;
-            font-family: "华文行楷", "楷体", "STKaiti", "华文楷体", serif;
-            font-size: 20px;
-            color: #333;
-            text-align: left;
-            padding-left: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        #tasks-list li.completed span {
-            color: #888;
-            text-decoration: line-through;
-        }
-        
-        #tasks-list li button {
-            margin-left: 10px;
-            width: auto;
-            flex: 0 0 auto;
-            padding: 8px 15px;
-            background: #ff4444;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-family: "华文行楷", "楷体", "STKaiti", "华文楷体", serif;
-            font-size: 16px;
-        }
-        
-        .task-controls {
-            margin-top: 20px;
-            text-align: left;
-            width: 100%;
-        }
-        
-        .task-controls button {
-            padding: 10px 20px;
-            background: #f0f0f0;
-            color: #666;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: "华文行楷", "楷体", "STKaiti", "华文楷体", serif;
-            font-size: 16px;
-            width: auto;
-        }
-        
-        /* 按钮悬停效果 */
-        .task-input button:hover,
-        #tasks-list li button:hover,
-        .task-controls button:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-            transition: all 0.3s ease;
-        }
+        .review-form { width: 100%; margin-bottom: 20px; }
+        .review-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .review-row input { flex: 1; max-width: 260px; padding: 10px 12px; border: 2px solid #4a89dc; border-radius: 8px; font-size: 16px; }
+        .rv-stars span { font-size: 24px; color: #ccc; cursor: pointer; }
+        .rv-stars span.on { color: #f5a623; }
+        #rv-content { width: 100%; min-height: 90px; padding: 12px; border: 2px solid #4a89dc; border-radius: 8px; font-size: 16px; resize: vertical; box-sizing: border-box; margin-bottom: 10px; }
+        .rv-msg { flex: 1; color: #888; font-size: 14px; text-align: left; }
+        #rv-submit { padding: 10px 24px; background: linear-gradient(120deg, #4a89dc, #5a99ec); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; width: auto; }
+        #rv-submit:disabled { opacity: .6; }
+        #reviews-list { list-style: none; padding: 0; margin: 0; width: 100%; }
+        #reviews-list li { padding: 12px 15px; margin-bottom: 10px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #4a89dc; text-align: left; }
+        #reviews-list li.rv-empty { color: #888; border-left-color: #ccc; }
+        .rv-head { display: flex; align-items: center; gap: 10px; }
+        .rv-head small { color: #999; }
+        .rv-r { color: #f5a623; }
+        .rv-del { margin-left: auto; padding: 4px 12px; background: #ff4444; color: #fff; border: none; border-radius: 5px; cursor: pointer; width: auto; }
+        #reviews-list p { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; color: #333; }
     </style>
 </head>
 <body>
@@ -888,16 +795,21 @@
             </div>
         </div>
 
-        <div class="task-manager">
-            <h2>任务管理</h2>
-            <div class="task-input">
-                <input type="text" id="new-task" placeholder="添加新任务...">
-                <button onclick="addTask()">添加</button>
+        <div class="task-manager" id="reviews">
+            <h2>访客评价</h2>
+            <div class="review-form">
+                <div class="review-row">
+                    <input type="text" id="rv-name" maxlength="30" placeholder="昵称（可不填）">
+                    <span class="rv-stars" id="rv-stars" title="打分（可不选）"></span>
+                </div>
+                <textarea id="rv-content" maxlength="500" placeholder="说说你的看法，无需登录…"></textarea>
+                <input type="text" id="rv-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+                <div class="review-row">
+                    <span id="rv-msg" class="rv-msg"></span>
+                    <button id="rv-submit">发表评价</button>
+                </div>
             </div>
-            <ul id="tasks-list"></ul>
-            <div class="task-controls">
-                <button onclick="clearCompletedTasks()">清除已完成任务</button>
-            </div>
+            <ul id="reviews-list"><li class="rv-empty">加载中…</li></ul>
         </div>
 
         <div class="add-link-form">
@@ -924,97 +836,53 @@
         updateDateTime();
         setInterval(updateDateTime, 1000);
 
-        // 任务管理相关变量
-        let tasks = [];
-        
-        // 加载任务列表
-        function loadTasks() {
-            const savedTasks = localStorage.getItem('tasks');
-            if (savedTasks) {
-                tasks = JSON.parse(savedTasks);
+        // 访客评价：匿名查看与发表；管理者在网址后加 #admin 输入管理密钥后可删除
+        (() => {
+            const API = 'https://worktable-reviews.mr-yang985.workers.dev/api/reviews';
+            const $ = id => document.getElementById(id);
+            let rating = 0;
+            const starsBox = $('rv-stars');
+            const drawStars = () => { starsBox.innerHTML = [1,2,3,4,5].map(i => `<span data-v="${i}" class="${i <= rating ? 'on' : ''}">★</span>`).join(''); };
+            starsBox.addEventListener('click', e => { const v = +e.target.dataset.v; if (v) { rating = rating === v ? 0 : v; drawStars(); } });
+            drawStars();
+            if (location.hash === '#admin' && !localStorage.getItem('rvAdminKey')) {
+                const k = prompt('输入管理密钥'); if (k) localStorage.setItem('rvAdminKey', k);
             }
-            renderTasks();
-        }
-        
-        // 添加新任务
-        function addTask() {
-            const taskInput = document.getElementById('new-task');
-            const taskText = taskInput.value.trim();
-            
-            if (taskText) {
-                const newTask = {
-                    id: Date.now(),
-                    text: taskText,
-                    completed: false
-                };
-                
-                tasks.push(newTask);
-                saveTaskList();
-                taskInput.value = '';
-                renderTasks();
+            const adminKey = () => localStorage.getItem('rvAdminKey') || '';
+            const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const fmt = t => new Date(t.replace(' ', 'T') + 'Z').toLocaleString('zh-CN', { hour12: false });
+            async function load() {
+                const list = $('reviews-list');
+                try {
+                    const r = await fetch(API); const d = await r.json();
+                    if (!d.reviews.length) { list.innerHTML = '<li class="rv-empty">还没有评价，来做第一个吧。</li>'; return; }
+                    list.innerHTML = d.reviews.map(v => `<li>
+                        <div class="rv-head"><b>${esc(v.name)}</b>${v.rating ? `<span class="rv-r">${'★'.repeat(v.rating)}${'☆'.repeat(5 - v.rating)}</span>` : ''}<small>${fmt(v.created_at)}</small>
+                        ${adminKey() ? `<button data-id="${v.id}" class="rv-del">删除</button>` : ''}</div>
+                        <p>${esc(v.content)}</p></li>`).join('');
+                } catch { list.innerHTML = '<li class="rv-empty">评价暂时加载不了，稍后再来。</li>'; }
             }
-        }
-        
-        // 渲染任务列表
-        function renderTasks() {
-            const tasksList = document.getElementById('tasks-list');
-            tasksList.innerHTML = '';
-            
-            tasks.forEach(task => {
-                const li = document.createElement('li');
-                if (task.completed) {
-                    li.className = 'completed';
-                }
-                
-                li.innerHTML = `
-                    <input type="checkbox" ${task.completed ? 'checked' : ''} 
-                           onclick="toggleTask(${task.id})">
-                    <span>${task.text}</span>
-                    <button onclick="deleteTask(${task.id})">删除</button>
-                `;
-                
-                tasksList.appendChild(li);
+            $('reviews-list').addEventListener('click', async e => {
+                const id = e.target.dataset.id; if (!id || !confirm('删除这条评价？')) return;
+                const r = await fetch(`${API}/${id}`, { method: 'DELETE', headers: { 'X-Admin-Key': adminKey() } });
+                if (r.status === 403) { localStorage.removeItem('rvAdminKey'); alert('管理密钥不对'); }
+                load();
             });
-        }
-        
-        // 切换任务完成状态
-        function toggleTask(taskId) {
-            const task = tasks.find(t => t.id === taskId);
-            if (task) {
-                task.completed = !task.completed;
-                saveTaskList();
-                renderTasks();
-            }
-        }
-        
-        // 删除任务
-        function deleteTask(taskId) {
-            tasks = tasks.filter(t => t.id !== taskId);
-            saveTaskList();
-            renderTasks();
-        }
-        
-        // 清除已完成的任务
-        function clearCompletedTasks() {
-            tasks = tasks.filter(task => !task.completed);
-            saveTaskList();
-            renderTasks();
-        }
-        
-        // 保存任务列表到本地存储
-        function saveTaskList() {
-            localStorage.setItem('tasks', JSON.stringify(tasks));
-        }
-        
-        // 添加回车键提交功能
-        document.getElementById('new-task').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                addTask();
-            }
-        });
-        
-        // 页面加载时加载任务
-        window.addEventListener('load', loadTasks);
+            $('rv-submit').addEventListener('click', async () => {
+                const content = $('rv-content').value.trim(), msg = $('rv-msg');
+                if (!content) { msg.textContent = '先写点内容'; return; }
+                $('rv-submit').disabled = true; msg.textContent = '发送中…';
+                try {
+                    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: $('rv-name').value, content, rating, website: $('rv-website').value }) });
+                    const d = await r.json();
+                    if (!r.ok) { msg.textContent = d.error || '发送失败'; }
+                    else { msg.textContent = '已发表，谢谢！'; $('rv-content').value = ''; rating = 0; drawStars(); load(); }
+                } catch { msg.textContent = '网络出错，稍后再试'; }
+                $('rv-submit').disabled = false;
+            });
+            load();
+        })();
 
         // 注意：已删除 daily-notes 相关代码，避免因不存在该元素而导致脚本错误。
     </script>
